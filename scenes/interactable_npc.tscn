@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://df7s3a8x6p2q1"]
+
+[ext_resource type="Script" path="res://scripts/interactable_npc.gd" id="1_script"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_NPC"]
+albedo_color = Color(0.2, 0.6, 0.9, 1)
+roughness = 0.5
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_NPC"]
+material = SubResource("StandardMaterial3D_NPC")
+radius = 0.4
+height = 1.8
+
+[node name="InteractableNPC" type="StaticBody3D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_script")
+prompt_message = "Hablar con NPC"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_NPC")

@@ -1,0 +1,262 @@
+[gd_scene load_steps=15 format=3 uid="uid://ddy2gplq11t32"]
+
+[ext_resource type="Script" path="res://scripts/map_sandbox.gd" id="1_map_script"]
+[ext_resource type="Shader" path="res://shaders/prototype_grid.gdshader" id="2_shader"]
+[ext_resource type="PackedScene" uid="uid://bqj2pyq412g3e" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" uid="uid://cx1g6h4c5gq3b" path="res://scenes/settings_menu.tscn" id="4_settings_menu"]
+[ext_resource type="PackedScene" path="res://scenes/interactable_sign.tscn" id="5_sign"]
+[ext_resource type="PackedScene" path="res://scenes/interactable_npc.tscn" id="6_npc"]
+[ext_resource type="PackedScene" path="res://scenes/damage_dummy.tscn" id="7_dummy"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("ProceduralSkyMaterial_1")
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_Floor"]
+shader = ExtResource("2_shader")
+shader_parameter/albedo = Color(0.18, 0.18, 0.2, 1)
+shader_parameter/grid_color = Color(0.28, 0.28, 0.32, 1)
+shader_parameter/grid_scale = 1.0
+shader_parameter/line_width = 0.02
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_Obstacle"]
+shader = ExtResource("2_shader")
+shader_parameter/albedo = Color(0.85, 0.45, 0.05, 1)
+shader_parameter/grid_color = Color(0.95, 0.55, 0.15, 1)
+shader_parameter/grid_scale = 1.0
+shader_parameter/line_width = 0.02
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_Invisible"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0)
+
+[node name="MapSandbox" type="Node3D"]
+script = ExtResource("1_map_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Floor" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+size = Vector3(60, 1, 60)
+material = SubResource("ShaderMaterial_Floor")
+
+[node name="Block1" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 1, 3)
+size = Vector3(4, 2, 4)
+material = SubResource("ShaderMaterial_Obstacle")
+
+[node name="Block2" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0.5, -3)
+size = Vector3(6, 1, 3)
+material = SubResource("ShaderMaterial_Obstacle")
+
+[node name="Ramp" type="CSGPolygon3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -4)
+polygon = PackedVector2Array(0, 0, 5, 2, 5, 0)
+depth = 4.0
+material = SubResource("ShaderMaterial_Obstacle")
+
+[node name="WallNorth" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -30)
+size = Vector3(60, 8, 1)
+material = SubResource("ShaderMaterial_Floor")
+
+[node name="WallSouth" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 30)
+size = Vector3(60, 8, 1)
+material = SubResource("ShaderMaterial_Floor")
+
+[node name="WallEast" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 3.5, 0)
+size = Vector3(1, 8, 60)
+material = SubResource("ShaderMaterial_Floor")
+
+[node name="WallWest" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 3.5, 0)
+size = Vector3(1, 8, 60)
+material = SubResource("ShaderMaterial_Floor")
+
+[node name="DividerNorthLeft" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 3.5, -7)
+size = Vector3(23, 8, 1)
+material = SubResource("ShaderMaterial_Floor")
+
+[node name="DividerNorthRight" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 3.5, -7)
+size = Vector3(23, 8, 1)
+material = SubResource("ShaderMaterial_Floor")
+
+[node name="DividerSouthLeft" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 3.5, 7)
+size = Vector3(23, 8, 1)
+material = SubResource("ShaderMaterial_Floor")
+
+[node name="DividerSouthRight" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 3.5, 7)
+size = Vector3(23, 8, 1)
+material = SubResource("ShaderMaterial_Floor")
+
+[node name="DividerWestTop" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 3.5, -18.5)
+size = Vector3(1, 8, 23)
+material = SubResource("ShaderMaterial_Floor")
+
+[node name="DividerWestBottom" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 3.5, 18.5)
+size = Vector3(1, 8, 23)
+material = SubResource("ShaderMaterial_Floor")
+
+[node name="DividerEastTop" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.5, -18.5)
+size = Vector3(1, 8, 23)
+material = SubResource("ShaderMaterial_Floor")
+
+[node name="DividerEastBottom" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.5, 18.5)
+size = Vector3(1, 8, 23)
+material = SubResource("ShaderMaterial_Floor")
+
+[node name="PlatformSecondFloor" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -15)
+size = Vector3(20, 1, 14)
+material = SubResource("ShaderMaterial_Obstacle")
+
+[node name="StairsRamp" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.894427, 0.447214, 0, -0.447214, 0.894427, -6, 2, -29)
+visible = false
+size = Vector3(3, 0.2, 8.94427)
+use_collision = true
+
+[node name="Step1" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.125, -32.75)
+size = Vector3(3, 0.25, 0.5)
+material = SubResource("ShaderMaterial_Obstacle")
+
+[node name="Step2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.375, -32.25)
+size = Vector3(3, 0.25, 0.5)
+material = SubResource("ShaderMaterial_Obstacle")
+
+[node name="Step3" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.625, -31.75)
+size = Vector3(3, 0.25, 0.5)
+material = SubResource("ShaderMaterial_Obstacle")
+
+[node name="Step4" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.875, -31.25)
+size = Vector3(3, 0.25, 0.5)
+material = SubResource("ShaderMaterial_Obstacle")
+
+[node name="Step5" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.125, -30.75)
+size = Vector3(3, 0.25, 0.5)
+material = SubResource("ShaderMaterial_Obstacle")
+
+[node name="Step6" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.375, -30.25)
+size = Vector3(3, 0.25, 0.5)
+material = SubResource("ShaderMaterial_Obstacle")
+
+[node name="Step7" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.625, -29.75)
+size = Vector3(3, 0.25, 0.5)
+material = SubResource("ShaderMaterial_Obstacle")
+
+[node name="Step8" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.875, -29.25)
+size = Vector3(3, 0.25, 0.5)
+material = SubResource("ShaderMaterial_Obstacle")
+
+[node name="Step9" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.125, -28.75)
+size = Vector3(3, 0.25, 0.5)
+material = SubResource("ShaderMaterial_Obstacle")
+
+[node name="Step10" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.375, -28.25)
+size = Vector3(3, 0.25, 0.5)
+material = SubResource("ShaderMaterial_Obstacle")
+
+[node name="Step11" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.625, -27.75)
+size = Vector3(3, 0.25, 0.5)
+material = SubResource("ShaderMaterial_Obstacle")
+
+[node name="Step12" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.875, -27.25)
+size = Vector3(3, 0.25, 0.5)
+material = SubResource("ShaderMaterial_Obstacle")
+
+[node name="Step13" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.125, -26.75)
+size = Vector3(3, 0.25, 0.5)
+material = SubResource("ShaderMaterial_Obstacle")
+
+[node name="Step14" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.375, -26.25)
+size = Vector3(3, 0.25, 0.5)
+material = SubResource("ShaderMaterial_Obstacle")
+
+[node name="Step15" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.625, -25.75)
+size = Vector3(3, 0.25, 0.5)
+material = SubResource("ShaderMaterial_Obstacle")
+
+[node name="Step16" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.875, -25.25)
+size = Vector3(3, 0.25, 0.5)
+material = SubResource("ShaderMaterial_Obstacle")
+
+[node name="InteractableSign" parent="." instance=ExtResource("5_sign")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 14)
+tutorial_title = "TUTORIAL DE MOVIMIENTO: BHOP Y SALTOS"
+tutorial_text = "El salto te permite moverte verticalmente.
+
+- MANTÉN PRESIONADO salto (barra espaciadora) para saltar automáticamente (Auto-Bhop).
+- Presiona AGACHARSE (CTRL) mientras corres para DESLIZARTE (Slide) con inercia.
+- Presiona SALTO durante un Slide para realizar un SALTO POTENCIADO (Slide Jump) 1.2x más alto."
+
+[node name="InteractableNPC" parent="." instance=ExtResource("6_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 18)
+npc_name = "Instructor Kael"
+dialog_lines = [
+	"¡Hola, recluta!",
+	"Bienvenido al shooter-sandbox.",
+	"Si miras el cartel de tu izquierda, verás el tutorial de saltos.",
+	"¡Prueba a rebotar en las paredes (Wall Bounce) saltando hacia una pared tras deslizarte!",
+	"¡Mucha suerte en tu entrenamiento!"
+]
+
+[node name="StaticDummy" parent="." instance=ExtResource("7_dummy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, -3)
+
+[node name="MovingDummy" parent="." instance=ExtResource("7_dummy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, 3)
+is_moving = true
+movement_range = 6.0
+movement_speed = 2.5
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="SettingsMenu" parent="CanvasLayer" instance=ExtResource("4_settings_menu")]

@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://cx1g6h4c5gq3c"]
+
+[ext_resource type="Script" path="res://scripts/damage_dummy.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://models/goblin/scene.gltf" id="2_goblin"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_Goblin"]
+radius = 0.55
+height = 2.4
+
+[node name="DamageDummy" type="CharacterBody3D"]
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("CapsuleShape3D_Goblin")
+
+[node name="GoblinModel" parent="." instance=ExtResource("2_goblin")]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0, 0)

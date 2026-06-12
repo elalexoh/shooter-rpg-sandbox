@@ -1,0 +1,211 @@
+[gd_scene load_steps=2 format=3 uid="uid://cx1g6h4c5gq3b"]
+
+[ext_resource type="Script" path="res://scripts/settings_menu.gd" id="1_script"]
+
+[node name="SettingsMenu" type="Control"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0784314, 0.0784314, 0.0784314, 0.823529)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(400, 360)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Title" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "AJUSTES DE JUEGO"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="SensitivityContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/SensitivityContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Sensibilidad:"
+
+[node name="SensitivitySlider" type="HSlider" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/SensitivityContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 1.0
+max_value = 10.0
+step = 0.5
+value = 3.0
+
+[node name="SensitivityValueLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/SensitivityContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "3.0"
+horizontal_alignment = 2
+
+[node name="KeybindingsGrid" type="GridContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/horizontal_separation = 20
+theme_override_constants/vertical_separation = 8
+columns = 2
+
+[node name="LabelForward" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/KeybindingsGrid"]
+layout_mode = 2
+text = "Mover Adelante:"
+
+[node name="BtnForward" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/KeybindingsGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 30)
+layout_mode = 2
+text = "W"
+
+[node name="LabelBackward" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/KeybindingsGrid"]
+layout_mode = 2
+text = "Mover Atrás:"
+
+[node name="BtnBackward" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/KeybindingsGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 30)
+layout_mode = 2
+text = "S"
+
+[node name="LabelLeft" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/KeybindingsGrid"]
+layout_mode = 2
+text = "Mover Izquierda:"
+
+[node name="BtnLeft" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/KeybindingsGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 30)
+layout_mode = 2
+text = "A"
+
+[node name="LabelRight" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/KeybindingsGrid"]
+layout_mode = 2
+text = "Mover Derecha:"
+
+[node name="BtnRight" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/KeybindingsGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 30)
+layout_mode = 2
+text = "D"
+
+[node name="LabelJump" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/KeybindingsGrid"]
+layout_mode = 2
+text = "Saltar:"
+
+[node name="BtnJump" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/KeybindingsGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 30)
+layout_mode = 2
+text = "SPACE"
+
+[node name="LabelShoot" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/KeybindingsGrid"]
+layout_mode = 2
+text = "Disparar:"
+
+[node name="BtnShoot" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/KeybindingsGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 30)
+layout_mode = 2
+text = "Click Izq."
+
+[node name="LabelSprint" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/KeybindingsGrid"]
+layout_mode = 2
+text = "Sprintar:"
+
+[node name="BtnSprint" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/KeybindingsGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 30)
+layout_mode = 2
+text = "SHIFT"
+
+[node name="LabelCrouch" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/KeybindingsGrid"]
+layout_mode = 2
+text = "Agacharse:"
+
+[node name="BtnCrouch" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/KeybindingsGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 30)
+layout_mode = 2
+text = "CTRL"
+
+[node name="LabelInteract" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/KeybindingsGrid"]
+layout_mode = 2
+text = "Interactuar:"
+
+[node name="BtnInteract" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/KeybindingsGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 30)
+layout_mode = 2
+text = "E"
+
+[node name="HSeparator2" type="HSeparator" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="ButtonsContainer1" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="BtnSave" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsContainer1"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "GUARDAR Y CERRAR"
+
+[node name="BtnClose" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsContainer1"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "VOLVER AL JUEGO"
+
+[node name="ButtonsContainer2" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="BtnReset" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "POR DEFECTO"
+
+[node name="BtnExit" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SALIR DEL JUEGO"

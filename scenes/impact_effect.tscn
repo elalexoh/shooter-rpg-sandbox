@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bpxn8xpl2ty8v"]
+
+[ext_resource type="Script" path="res://scripts/impact_effect.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_Hole"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.15, 0.15, 0.15, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_Hole"]
+material = SubResource("StandardMaterial3D_Hole")
+size = Vector2(0.07, 0.07)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_Spark"]
+shading_mode = 0
+billboard_mode = 1
+albedo_color = Color(1, 0.8, 0.1, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_Spark"]
+material = SubResource("StandardMaterial3D_Spark")
+size = Vector2(0.04, 0.04)
+
+[node name="ImpactEffect" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="BulletHole" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.005)
+mesh = SubResource("QuadMesh_Hole")
+
+[node name="Particles" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+emitting = false
+amount = 8
+lifetime = 0.25
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("QuadMesh_Spark")
+direction = Vector3(0, 0, 1)
+spread = 35.0
+gravity = Vector3(0, -9.8, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 5.0
+
+[node name="AudioPlayer" type="AudioStreamPlayer3D" parent="."]
+volume_db = -6.0
+max_distance = 25.0
+bus = &"Master"

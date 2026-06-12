@@ -1,0 +1,44 @@
+# Contexto del Proyecto: shooter-sandbox
+
+Este proyecto es un RPG Sandbox de disparos (shooter) 3D desarrollado en **Godot Engine 4.6** (Forward Plus) y **Jolt Physics 3D**, emulando la estética clásica de PlayStation 1 (PSX) con mecánicas modernas de juego.
+
+## Foco Estético y Técnico (PSX)
+- **Resolución**: Renderizado 3D a través de un `SubViewport` con resolución nativa baja (`640x360` en relación 16:9 pixel-perfect) para emular la definición retro.
+- **Shaders Retro**: Shaders de vértices personalizados para simular:
+  - *Vertex Jittering* (falta de precisión en coma flotante de la PSX).
+  - *Affine Texture Mapping* (distorsión de texturas sin corrección de perspectiva).
+- **Texturas e Iluminación**: Texturas de baja resolución (pixel art de 32x32 o 64x64) con filtrado `Nearest-Neighbor` (sin interpolación lineal ni mipmaps). Modelado low-poly clásico.
+- **Prototipado**: Uso de un shader triplanar de cuadrícula de 1m x 1m en espacio de mundo (`shaders/prototype_grid.gdshader`) para texturizar el sandbox de pruebas (gris para el suelo, naranja para los obstáculos), asegurando legibilidad de distancias.
+
+## Mecánicas del Juego (RPG & Shooter)
+- **Perspectiva**: Inicialmente en primera persona (FPS), pero la cámara y el controlador de movimiento deben estar desacoplados para poder admitir una perspectiva de tercera persona (TPS) en el futuro.
+- **Movimiento (Quake/Valorant Feel)**:
+  - Aceleración aérea por proyección de vectores de Quake para permitir *strafe-jumping* y *bunny hopping* (bhop).
+  - Autobhop continuo manteniendo presionada la tecla de salto.
+  - Redirección rápida del vector de inercia en el aire mediante `air_redirection_speed` (8.5) al pulsar direcciones contrarias (Valorant air-control feel).
+  - Bandera `just_jumped` para evitar que la tolerancia de colisión del suelo aplique fricción al despegar.
+- **Armas Procedurales y Modulares**: Las armas se componen de piezas individuales (Cuerpo, Cañón, Mira, Culata, Cargador). Cada pieza afecta estadísticas y tiene niveles de rareza y daño elemental (Fuego, Electricidad, Ácido).
+- **Inventario y Crafting**: Inventario de lista limpia (estilo *Borderlands*). El crafting se basa en el desarme y re-ensamble de las partes de las armas.
+- **Sistema RPG**: Nivel del personaje que escala vida y daño. Clases de personaje basadas en armas de rango (Corto, Medio y Largo alcance). Enemigos con barras de vida flotantes y niveles de escalado.
+
+## Estado de Desarrollo Actual
+- **Hito 1 - Completado**: Player Controller base (con físicas Quake/Valorant y auto-bhop) e instanciado en mapa de pruebas con cuadrículas triplanares de prototipado.
+- **Hito 2 - Completado**: Sistema de persistencia de controles en disco local (`user://settings.cfg` vía `SettingsManager` Autoload) con menú de ajustes in-game (sensibilidad y key rebinding) que pausa el juego.
+- **Hito 3 - Completado**: HUD de combate y movimiento avanzado (sprint, slide, slide-jump, barras de HP/escudo/cargador y etiqueta de estado). Escaleras físicas reconstruidas con rampa de colisión de precisión matemática. Opciones en ajustes para cerrar el menú (o presionar Escape) y salir del juego.
+- **Hito 4 - Completado**: Maniobras aéreas avanzadas (redirección aérea con pérdida de velocidad suavizada al 45% y velocidad de 6.0, y rebote en pared (Wall Bounce) físico/reflejado tras deslizamiento, dotado de coyote-time de 0.25s y sonido procedural).
+- **Hito 5 - Completado**: Sistema de interacción en primera persona y diálogos RPG. Añadida la tecla de interacción (E por defecto y remapeable en ajustes), detector por raycast de 3.5m, carteles interactivos con tutoriales de salto/bhop, y NPC con ventana clásica de diálogo RPG retro (PSX), portrait de color y animación typewriter skipeable con Tween.
+- **Hito 6 - Completado**: Blancos de entrenamiento (Dummies) y números de daño flotantes 3D. Creada escena parametrizable para dummies (fijo y patrulla móvil sinusoidal), sistema de daño aleatorio (15-25) en disparo, autoregeneración de HP e instanciado de números 3D en la posición del impacto con efecto de flotado/desvanecimiento y orientación Billboard Nearest (estilo retro lo-fi).
+- **Hito 7 - Completado**: Reestructuración del mapa de pruebas en 5 habitaciones. Dividido el mapa sandbox mediante 8 muros CSGBox3D colisionables en un Lobby central y 4 habitaciones perimetrales (Norte: Entrenamiento/Escaleras, Este: Blancos de Daño, Sur: NPCs/Diálogos y Oeste: Objetos del entorno), conectadas por puertas de 4m de ancho.
+
+## Flujo de Trabajo (SDD)
+En este proyecto utilizamos la metodología **Spec-Driven Development (SDD)**:
+1. **Especificación (`/speckit.specify`)**: Definir la feature detalladamente en `specs/<feature>/spec.md`.
+2. **Planificación (`/speckit.plan`)**: Diseñar el plan técnico y la arquitectura en `plan.md`.
+3. **Tareas (`/speckit.tasks`)**: Desglosar la implementación en `tasks.md`.
+4. **Implementación (`/speckit.implement`)**: Codificación paso a paso con máxima austeridad de tokens.
+
+## Automatización de Cierre de Sesión
+- Si el usuario solicita finalizar la sesión con comandos o palabras clave simples como `compactar`, `fin` o `/session_end`, el asistente debe ejecutar automáticamente el protocolo de cierre:
+  1. Compactar y resumir lo aprendido.
+  2. Actualizar el estado de desarrollo en `.clinerules`.
+  3. Generar el prompt estructurado de reanudación para la siguiente sesión.
